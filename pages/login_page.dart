@@ -11,6 +11,7 @@ import '../providers/auth_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import '../routes/auth_route_names.dart';
+import '../routes/auth_routes.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -38,6 +39,9 @@ class LoginPage extends StatelessWidget {
     final bool isAgentsMode = authType == 'AGENTS';
     final bool isIOS =
         !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+    final fallbackRoute = isPassengerApp()
+        ? AuthRouteNames.guestLobby
+        : AuthRouteNames.splash;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -49,7 +53,7 @@ class LoginPage extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: titleColor),
           onPressed: () => context.canPop()
               ? context.pop()
-              : context.go(AuthRouteNames.guestLobby),
+              : context.go(fallbackRoute),
         ),
       ),
       body: SafeArea(
